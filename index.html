@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quran Learning 4.2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#124b38;--dark:#0c3328;--gold:#d4b16c;--bg:#f5f7f3;--white:#fff;--muted:#829087;--line:#e7ece7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#20352c;font-family:'DM Sans',sans-serif}
+.app{max-width:480px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:86px}
+header{background:white;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:14px;background:var(--green);color:var(--gold);display:grid;place-items:center;font-size:25px}
+.brand h1{font-size:17px;margin:0;color:var(--green)}
+.brand small{font-size:9px;letter-spacing:1.3px;color:var(--muted)}
+.avatar{width:38px;height:38px;border-radius:50%;background:#e6eee8;color:var(--green);display:grid;place-items:center;font-weight:800}
+main{padding:20px}
+.page{display:none}
+.page.active{display:block}
+h2{font-size:22px;color:var(--dark);margin:0 0 8px}
+.sub{font-size:13px;color:var(--muted);line-height:1.6}
+.hero{background:linear-gradient(135deg,#124b38,#0c3328);color:white;border-radius:23px;padding:24px 20px;margin:18px 0}
+.hero .arabic{font-family:'Amiri',serif;font-size:35px;text-align:center;color:#f2dba9;margin:5px 0 12px}
+.hero p{text-align:center;font-size:12px;color:#d8e5dc}
+.primary{border:0;background:var(--gold);color:var(--dark);padding:12px 17px;border-radius:12px;font-weight:800;cursor:pointer}
+.hero button{display:block;margin:15px auto 0}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin:13px 0}
+.card h3{font-size:15px;margin:0 0 8px;color:var(--dark)}
+.progress-track{height:9px;background:#e9eee9;border-radius:20px;overflow:hidden;margin:12px 0 7px}
+.progress-fill{height:100%;width:0;background:var(--green);border-radius:20px}
+.module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:15px}
+.module{background:white;border:1px solid var(--line);border-radius:17px;padding:17px 13px;text-align:left;cursor:pointer;min-height:112px;color:var(--dark)}
+.module .emoji{font-size:25px}
+.module strong{display:block;font-size:13px;margin-top:10px}
+.module small{font-size:10px;color:var(--muted)}
+.motivation{background:#f0e8d7;border-radius:17px;padding:17px;color:#654f28;font-size:13px;line-height:1.7;margin-top:17px}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 4px 13px;z-index:10}
+.nav-btn{border:0;background:none;color:var(--muted);font:600 10px 'DM Sans';display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.nav-btn span{font-size:20px}
+.nav-btn.active{color:var(--green)}
+input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:white;font:14px 'DM Sans';margin:8px 0;color:#20352c}
+.surah-item{display:flex;justify-content:space-between;align-items:center;padding:14px;background:white;border:1px solid var(--line);border-radius:14px;margin:9px 0;cursor:pointer}
+.surah-item strong{font-size:13px}
+.surah-item small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.surah-ar{font-family:'Amiri';font-size:24px;color:var(--green)}
+.back,.secondary{border:0;background:#e8eee9;color:var(--green);border-radius:10px;padding:10px 13px;cursor:pointer;font-weight:700}
+.action{background:var(--green);color:white;border:0;padding:11px 15px;border-radius:11px;cursor:pointer;font-weight:700;margin:5px 4px 5px 0}
+.notice{padding:13px;background:#f0e8d7;border-radius:12px;color:#654f28;font-size:12px;line-height:1.7;margin:12px 0}
+.list-row{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}
+.empty{color:var(--muted);font-size:13px;padding:20px;text-align:center}
+.reader-toolbar{display:flex;gap:8px;margin:12px 0}
+.reader-toolbar button{flex:1}
+.reader-toolbar .selected{background:var(--green);color:white}
+.reader-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:10px 2px}
+.reader-topline{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#124b38;color:#f6e8c6;border-radius:12px 12px 0 0;padding:11px 14px;font-size:11px;font-weight:700;letter-spacing:.2px}
+.reader-topline span:last-child{white-space:nowrap}
+.reader-page{position:relative;background:#f8f2e4;border:1px solid #d8c79f;border-radius:5px;padding:17px 14px 16px;min-height:590px;box-shadow:0 5px 18px #173e3018;touch-action:pan-y;overflow:hidden}
+.reader-page:before{content:"";position:absolute;inset:6px;border:1px solid #dfd0ac;pointer-events:none}
+.page-inner{position:relative;z-index:1;min-height:550px;display:flex;flex-direction:column}
+.page-heading{text-align:center;color:#31533d;font-family:'Amiri',serif;font-size:23px;margin:2px auto 13px;padding:4px 18px;border-top:1px solid #cdbb91;border-bottom:1px solid #cdbb91;min-width:55%}
+.page-basmala{text-align:center;font-family:'Amiri',serif;font-size:25px;color:#173e30;margin:9px 0 15px;direction:rtl}
+.page-ayah{font-family:'Amiri',serif;font-size:25px;line-height:2.05;text-align:justify;text-align-last:center;direction:rtl;color:#132f24;margin:4px 0;word-spacing:1px}
+.page-ayah .ayah-mark{font-size:17px;color:#987333;white-space:nowrap;padding:0 2px}
+.page-translation{background:#fffdf7;border:1px solid #e6dcc5;border-radius:9px;padding:10px;margin:7px 0;font-size:12px;line-height:1.8;color:#58665d}
+.reader-bottomline{display:flex;justify-content:center;align-items:center;margin-top:auto;padding-top:14px;color:#765d2d;font-size:12px;font-weight:700}
+.reader-bottomline span{border:1px solid #cdbb91;border-radius:20px;padding:4px 18px;background:#f4ead3}
+.reader-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px 0;font-size:11px;color:var(--muted)}
+.reader-tools button{font-size:11px;padding:8px 10px}
+.ayah-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0}
+.ayah-ar{font-family:'Amiri',serif;font-size:27px;line-height:2.1;text-align:right;color:#173e30;direction:rtl}
+.ayah-ms{font-size:13px;line-height:1.8;color:#59675f;margin-top:12px}
+.reader-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0}
+.reader-nav button{min-width:88px}
+.reader-nav strong{font-size:12px;color:var(--green)}
+.basmala{font-family:'Amiri',serif;text-align:center;font-size:28px;color:var(--green);padding:18px 5px;direction:rtl}
+footer{text-align:center;font-size:10px;color:var(--muted);padding:20px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="brand"><div class="logo">۞</div><div><h1>Quran Learning</h1><small>LEARN • READ • MEMORIZE</small></div></div>
+<div class="avatar" id="headerAvatar">SA</div>
+</header>
+<main>
+
+<section class="page active" id="home">
+<p class="sub">Assalamualaikum, selamat datang!</p>
+<h2>Mulakan perjalanan al-Quran anda.</h2>
+<div class="hero">
+<div class="arabic">الْقُرْآنُ الْكَرِيمُ</div>
+<p>Belajar, membaca dan menghafaz al-Quran bersama-sama.</p>
+<button class="primary" onclick="openPage('quran')">Mula Membaca →</button>
+</div>
+<div class="card">
+<h3>📈 Kemajuan Pembelajaran</h3>
+<div style="display:flex;justify-content:space-between;font-size:12px"><span class="sub">Ayat ditandakan selesai</span><strong id="progressText">0 ayat</strong></div>
+<div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+<small class="sub">Teruskan sedikit demi sedikit setiap hari.</small>
+</div>
+<h3 style="font-size:16px;color:var(--dark)">Modul Pembelajaran</h3>
+<div class="module-grid">
+<button class="module" onclick="openPage('quran')"><span class="emoji">📖</span><strong>Al-Quran</strong><small>Baca 114 surah</small></button>
+<button class="module" onclick="openPage('hafazan')"><span class="emoji">🧠</span><strong>Hafazan</strong><small>Rekod hafazan</small></button>
+<button class="module" onclick="openPage('tajwid')"><span class="emoji">🎙️</span><strong>Tajwid</strong><small>Asas hukum bacaan</small></button>
+<button class="module" onclick="openPage('makhraj')"><span class="emoji">🔤</span><strong>Makhraj Huruf</strong><small>Kenali sebutan huruf</small></button>
+<button class="module" onclick="openPage('tasmik')"><span class="emoji">🤖</span><strong>AI Tasmik</strong><small>Penilaian bacaan (akan datang)</small></button>
+<button class="module" onclick="openPage('akademi')"><span class="emoji">🎓</span><strong>Akademi</strong><small>Pembelajaran berstruktur</small></button>
+</div>
+<div class="motivation"><strong>✨ Motivasi hari ini</strong><br>Teruskan membaca dan menghafaz al-Quran walaupun sedikit. Istiqamah dalam perjalanan menuntut ilmu.</div>
+</section>
+
+<section class="page" id="quran">
+<h2>Al-Quran</h2>
+<p class="sub">Pilih surah untuk membaca ayat dan terjemahan.</p>
+<input id="surahSearch" placeholder="Cari nama surah..." oninput="renderSurahs()">
+<div id="surahList"><div class="empty">Memuatkan senarai surah...</div></div>
+</section>
+
+<section class="page" id="reader">
+<button class="back" onclick="openPage('quran')">← Senarai surah</button>
+<h2 id="readerTitle">Pembaca al-Quran</h2>
+<p class="sub" id="readerInfo">Riwayat Hafs • Paparan mushaf Madani 604 halaman</p>
+<div class="reader-toolbar">
+<button id="pageModeBtn" class="secondary selected" onclick="setReaderMode('page')">Muka surat</button>
+<button id="scrollModeBtn" class="secondary" onclick="setReaderMode('scroll')">Scroll</button>
+</div>
+<div id="readerMeta" class="reader-meta"><span>Surah • Juzuk</span><span>Hafs • Madani</span></div>
+<div class="reader-tools">
+<span>Gaya paparan mushaf</span>
+<button id="translationToggle" class="secondary" onclick="togglePageTranslation()">Papar terjemahan: Tidak</button>
+</div>
+<div id="readerContent"><div class="empty">Pilih surah untuk bermula.</div></div>
+<div id="pageNavigation" class="reader-nav">
+<button class="secondary" onclick="changePage(-1)">← Sebelum</button>
+<strong id="pageNumberLabel">1 / 604</strong>
+<button class="action" onclick="changePage(1)">Seterusnya →</button>
+</div>
+<div class="notice">Paparan ini meniru gaya halaman mushaf dengan data teks digital. Ia belum menggunakan imej halaman rasmi atau susunan baris tepat Mushaf Madinah 1405H.</div>
+</section>
+
+<section class="page" id="hafazan">
+<h2>Modul Hafazan</h2>
+<p class="sub">Rekod surah atau ayat yang telah anda hafaz.</p>
+<div class="card">
+<h3>Tambah rekod hafazan</h3>
+<input id="hafSurah" placeholder="Nama surah / bahagian">
+<input id="hafAyat" placeholder="Ayat atau halaman">
+<select id="hafStatus"><option>Dalam hafazan</option><option>Selesai hafaz</option><option>Perlu murajaah</option></select>
+<button class="action" onclick="addHafazan()">Simpan rekod</button>
+</div>
+<div class="card"><h3>Rekod hafazan saya</h3><div id="hafazanList"></div></div>
+<div class="notice">Rekod disimpan pada pelayar telefon ini sahaja.</div>
+</section>
+
+<section class="page" id="tajwid">
+<h2>Asas Ilmu Tajwid</h2>
+<p class="sub">Pengenalan ringkas kepada hukum bacaan.</p>
+<div class="card">
+<h3>Nun Sakinah dan Tanwin</h3>
+<div class="list-row"><b>Izhar Halqi</b><br>ء ه ع ح غ خ</div>
+<div class="list-row"><b>Idgham</b><br>ي ر م ل و ن</div>
+<div class="list-row"><b>Iqlab</b><br>ب</div>
+<div class="list-row"><b>Ikhfa' Haqiqi</b><br>15 huruf ikhfa'.</div>
+<h3>Hukum Mim Sakinah</h3>
+<div class="list-row"><b>Ikhfa' Syafawi</b><br>Mim sakinah bertemu ب.</div>
+<div class="list-row"><b>Idgham Mimi</b><br>Mim sakinah bertemu م.</div>
+<div class="list-row"><b>Izhar Syafawi</b><br>Mim sakinah bertemu selain ب dan م.</div>
+</div>
+<div class="notice">Nota pengenalan. Sahkan pembelajaran tajwid melalui talaqqi dengan guru yang berkelayakan.</div>
+</section>
+
+<section class="page" id="makhraj">
+<h2>Makhraj Huruf</h2>
+<p class="sub">Pengenalan kepada lima kawasan makhraj.</p>
+<div class="card">
+<div class="list-row"><b>Al-Jauf (الجوف)</b><br>Rongga mulut dan kerongkong; huruf mad.</div>
+<div class="list-row"><b>Al-Halq (الحلق)</b><br>Kerongkong; ء ه ع ح غ خ.</div>
+<div class="list-row"><b>Al-Lisan (اللسان)</b><br>Lidah; tempat keluar kebanyakan huruf.</div>
+<div class="list-row"><b>Asy-Syafatan (الشفتان)</b><br>Dua bibir; antara huruf ب م و ف.</div>
+<div class="list-row"><b>Al-Khaisyum (الخيشوم)</b><br>Rongga hidung; tempat dengung.</div>
+</div>
+<div class="notice">Pembelajaran makhraj dan sifat huruf perlu melalui talaqqi dan musyafahah.</div>
+</section>
+
+<section class="page" id="tasmik">
+<h2>AI Tasmik</h2>
+<div class="card">
+<div style="font-size:38px;text-align:center">🤖</div>
+<h3 style="text-align:center">Pembantu Tasmik Pintar</h3>
+<p class="sub" style="text-align:center">Fungsi rakaman dan semakan bacaan sedang dirancang.</p>
+<div class="notice">Belum diaktifkan. Versi ini belum merakam suara atau menilai tajwid dan makhraj.</div>
+</div>
+</section>
+
+<section class="page" id="akademi">
+<h2>Akademi Quran Learning</h2>
+<p class="sub">Ruang pembelajaran dan bimbingan al-Quran.</p>
+<div class="card">
+<div class="list-row"><b>Kelas Asas al-Quran</b><br>Pengenalan huruf hijaiyyah dan bacaan asas.</div>
+<div class="list-row"><b>Kelas Tajwid</b><br>Pembelajaran hukum tajwid secara berperingkat.</div>
+<div class="list-row"><b>Kelas Hafazan</b><br>Latihan hafazan dan murajaah.</div>
+<div class="list-row"><b>Kelas Talaqqi</b><br>Bimbingan bacaan bersama guru.</div>
+</div>
+<div class="notice">Pendaftaran kelas dan sistem guru belum dibangunkan.</div>
+</section>
+
+<section class="page" id="profil">
+<h2>Profil Pengguna</h2>
+<p class="sub">Maklumat dan rekod pembelajaran anda.</p>
+<div class="card">
+<h3>Maklumat saya</h3>
+<input id="profileName" placeholder="Nama pengguna">
+<button class="action" onclick="saveProfile()">Simpan profil</button>
+</div>
+<div class="card">
+<h3>Ringkasan pembelajaran</h3>
+<p class="sub" id="profileProgress">0 ayat ditandakan selesai.</p>
+<p class="sub" id="profileHafazan">0 rekod hafazan.</p>
+</div>
+<div class="notice">Profil ini disimpan pada pelayar telefon. Sistem akaun dan penyegerakan awan belum tersedia.</div>
+</section>
+
+<footer>Quran Learning 4.2 • Belajar • Baca • Hafaz</footer>
+</main>
+
+<nav class="bottom-nav">
+<button class="nav-btn active" data-page="home" onclick="openPage('home')"><span>⌂</span>Utama</button>
+<button class="nav-btn" data-page="quran" onclick="openPage('quran')"><span>📖</span>Al-Quran</button>
+<button class="nav-btn" data-page="hafazan" onclick="openPage('hafazan')"><span>🧠</span>Hafazan</button>
+<button class="nav-btn" data-page="akademi" onclick="openPage('akademi')"><span>🎓</span>Akademi</button>
+<button class="nav-btn" data-page="profil" onclick="openPage('profil')"><span>👤</span>Profil</button>
+</nav>
+</div>
+
+<script>
+const API='https://api.alquran.cloud/v1';
+const $=id=>document.getElementById(id);
+const readStore=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const writeStore=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+let surahs=[];
+let completed=readStore('ql41_completed',[]);
+let hafazan=readStore('ql41_hafazan',[]);
+let profile=readStore('ql41_profile',{name:'SA'});
+let currentMode='page',currentPage=1,currentSurah=1,lastSurahPage=1,scrollVerses=[];
+let showPageTranslation=false;
+let touchStartX=0,touchStartY=0,loadingPage=false;
+
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function openPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(id)?.classList.add('active');
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===id||(id==='reader'&&b.dataset.page==='quran')));
+ if(id==='quran')renderSurahs();
+ if(id==='hafazan')renderHafazan();
+ if(id==='profil')renderProfile();
+ window.scrollTo(0,0);
+}
+
+async function loadSurahs(){
+ try{
+  const r=await fetch(API+'/surah');
+  const j=await r.json();
+  if(j.code===200)surahs=j.data;
+ }catch(e){
+  $('surahList').innerHTML='<div class="notice">Senarai surah tidak dapat dimuatkan. Semak internet dan cuba semula.</div>';
+ }
+ renderSurahs();
+}
+
+function renderSurahs(){
+ const q=($('surahSearch')?.value||'').toLowerCase().trim();
+ $('surahList').innerHTML=surahs.filter(s=>
+  s.englishName.toLowerCase().includes(q)||s.name.includes(q)||String(s.number)===q
+ ).map(s=>`
+  <div class="surah-item" onclick="openSurah(${s.number})">
+   <div><strong>${s.number}. ${esc(s.englishName)}</strong>
+   <small>${s.revelationType==='Meccan'?'Makkah':'Madinah'} • ${s.numberOfAyahs} ayat</small></div>
+   <div class="surah-ar">${esc(s.name)}</div>
+  </div>
+ `).join('')||'<div class="empty">Surah tidak ditemui.</div>';
+}
+
+function setReaderMode(mode){
+ currentMode=mode;
+ $('pageModeBtn').classList.toggle('selected',mode==='page');
+ $('scrollModeBtn').classList.toggle('selected',mode==='scroll');
+ $('pageNavigation').style.display=mode==='page'?'flex':'none';
+ $('readerMeta').style.display=mode==='page'?'flex':'none';
+ $('translationToggle').style.display=mode==='page'?'block':'none';
+ if(mode==='page')loadPage(currentPage);
+ else loadSurahScroll(currentSurah);
+}
+
+async function openSurah(n){
+ currentSurah=n;
+ openPage('reader');
+ $('readerTitle').textContent=surahs.find(s=>s.number===n)?.englishName||'Surah';
+ $('readerInfo').textContent='Riwayat Hafs • Mushaf Madani 604 halaman';
+ try{
+  const r=await fetch(`${API}/surah/${n}/quran-uthmani`);
+  const j=await r.json();
+  if(j.code===200&&j.data.ayahs.length)currentPage=j.data.ayahs[0].page||1;
+  else currentPage=1;
+ }catch(e){currentPage=1;}
+ setReaderMode(currentMode);
+}
+
+async function loadPage(page){
+ if(page<1||page>604||loadingPage)return;
+ loadingPage=true;
+ currentPage=page;
+ $('readerContent').innerHTML='<div class="empty">Memuatkan halaman '+page+'...</div>';
+ $('pageNumberLabel').textContent=page+' / 604';
+ $('readerMeta').innerHTML='<span>Memuatkan maklumat surah...</span><span>Juzuk —</span>';
+
+ try{
+  const [arRes,msRes]=await Promise.all([
+   fetch(`${API}/page/${page}/quran-uthmani`),
+   fetch(`${API}/page/${page}/ms.basmeih`)
+  ]);
+  if(!arRes.ok||!msRes.ok)throw new Error('API');
+
+  const [arJ,msJ]=await Promise.all([arRes.json(),msRes.json()]);
+  if(arJ.code!==200||msJ.code!==200)throw new Error('Data');
+
+  const ar=arJ.data.ayahs;
+  const ms=msJ.data.ayahs||[];
+  const translations=new Map(ms.map(a=>[a.numberInSurah+'-'+a.surah.number,a.text]));
+
+  const surahNames=[...new Map(ar.map(a=>[a.surah.number,a.surah.englishName])).values()];
+  const juzNumbers=[...new Set(ar.map(a=>a.juz))];
+  const surahLabel=surahNames.join(' • ');
+  const juzLabel=juzNumbers.length===1?juzNumbers[0]:juzNumbers[0]+'–'+juzNumbers[juzNumbers.length-1];
+
+  $('readerMeta').innerHTML=`<span>${esc(surahLabel)}</span><span>Juzuk ${juzLabel}</span>`;
+
+  let html=`<div class="reader-topline"><span>${esc(surahLabel)}</span><span>JUZUK ${juzLabel}</span></div><div class="reader-page" id="swipePage"><div class="page-inner">`;
+  let previousSurah=0;
+
+  for(const a of ar){
+   if(a.surah.number!==previousSurah){
+    previousSurah=a.surah.number;
+    if(a.numberInSurah===1&&a.surah.number!==1&&a.surah.number!==9){
+     html+='<div class="page-basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
+    }
+    if(a.numberInSurah===1){
+     html+=`<div class="page-heading">${esc(a.surah.name)}</div>`;
+    }
+   }
+
+   const key=a.surah.number+':'+a.numberInSurah;
+   html+=`<p class="page-ayah">${esc(a.text)} <span class="ayah-mark">۞${a.numberInSurah}</span></p>`;
+
+   if(showPageTranslation){
+    html+=`<div class="page-translation"><b>${esc(key)}</b> — ${esc(translations.get(a.numberInSurah+'-'+a.surah.number)||'Terjemahan tidak tersedia.')}</div>`;
+   }
+  }
+
+  html+=`<div class="reader-bottomline"><span>${page}</span></div></div></div>`;
+  $('readerContent').innerHTML=html;
+  $('translationToggle').textContent='Papar terjemahan: '+(showPageTranslation?'Ya':'Tidak');
+
+  const swipe=$('swipePage');
+  swipe.addEventListener('touchstart',e=>{
+   touchStartX=e.changedTouches[0].screenX;
+   touchStartY=e.changedTouches[0].screenY;
+  },{passive:true});
+
+  swipe.addEventListener('touchend',e=>{
+   const dx=e.changedTouches[0].screenX-touchStartX;
+   const dy=e.changedTouches[0].screenY-touchStartY;
+   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2){
+    if(dx<0)changePage(1);
+    else changePage(-1);
+   }
+  },{passive:true});
+
+ }catch(e){
+  $('readerContent').innerHTML='<div class="notice">Halaman tidak dapat dimuatkan. Sila semak sambungan internet dan cuba semula.</div><button class="action" onclick="loadPage('+page+')">Cuba semula</button>';
+ }
+
+ loadingPage=false;
+ window.scrollTo(0,0);
+}
+
+function togglePageTranslation(){
+ showPageTranslation=!showPageTranslation;
+ loadPage(currentPage);
+}
+
+function changePage(step){
+ const next=currentPage+step;
+ if(next<1||next>604)return;
+ loadPage(next);
+}
+
+async function loadSurahScroll(n){
+ $('readerContent').innerHTML='<div class="empty">Memuatkan surah...</div>';
+ $('readerMeta').style.display='none';
+ $('pageNavigation').style.display='none';
+ $('translationToggle').style.display='none';
+
+ try{
+  const r=await fetch(`${API}/surah/${n}/editions/quran-uthmani,ms.basmeih`);
+  const j=await r.json();
+  if(j.code!==200)throw new Error('API');
+
+  const ar=j.data[0].ayahs;
+  const ms=j.data[1].ayahs;
+  let html='';
+
+  if(n!==1&&n!==9){
+   html+='<div class="basmala">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>';
+  }
+
+  ar.forEach((a,i)=>{
+   const key=n+':'+a.numberInSurah;
+   const done=completed.includes(key);
+   html+=`
+    <div class="ayah-card">
+     <div class="reader-meta">
+      <span>Ayat ${a.numberInSurah}</span>
+      <button class="secondary" onclick="toggleDone('${key}')">${done?'✓ Selesai':'Tanda selesai'}</button>
+     </div>
+     <div class="ayah-ar">${esc(a.text)}</div>
+     <div class="ayah-ms">${esc(ms[i]?.text||'')}</div>
+    </div>
+   `;
+  });
+
+  $('readerContent').innerHTML=html;
+ }catch(e){
+  $('readerContent').innerHTML='<div class="notice">Surah tidak dapat dimuatkan. Semak internet dan cuba semula.</div>';
+ }
+}
+
+function toggleDone(key){
+ completed=completed.includes(key)?completed.filter(x=>x!==key):[...completed,key];
+ writeStore('ql41_completed',completed);
+ loadSurahScroll(currentSurah);
+ updateProgress();
+}
+
+function updateProgress(){
+ const n=completed.length;
+ $('progressText').textContent=n+' ayat';
+ $('progressBar').style.width=Math.min(100,n/6236*100)+'%';
+}
+
+function addHafazan(){
+ const name=$('hafSurah').value.trim();
+ const ayat=$('hafAyat').value.trim();
+ if(!name||!ayat){alert('Sila isi nama surah dan ayat/halaman.');return;}
+ hafazan.push({name,ayat,status:$('hafStatus').value});
+ writeStore('ql41_hafazan',hafazan);
+ $('hafSurah').value='';
+ $('hafAyat').value='';
+ renderHafazan();
+}
+
+function renderHafazan(){
+ $('hafazanList').innerHTML=hafazan.length?
+ hafazan.map((h,i)=>`
+  <div class="list-row">
+   <b>${esc(h.name)}</b><br>${esc(h.ayat)}<br>
+   <small>${esc(h.status)}</small><br>
+   <button class="secondary" onclick="deleteHafazan(${i})">Padam</button>
+  </div>
+ `).join(''):'<div class="empty">Belum ada rekod hafazan.</div>';
+}
+
+function deleteHafazan(i){
+ if(!confirm('Padam rekod ini?'))return;
+ hafazan.splice(i,1);
+ writeStore('ql41_hafazan',hafazan);
+ renderHafazan();
+}
+
+function saveProfile(){
+ const name=$('profileName').value.trim();
+ if(!name)return alert('Masukkan nama.');
+ profile.name=name;
+ writeStore('ql41_profile',profile);
+ $('headerAvatar').textContent=name.slice(0,2).toUpperCase();
+ alert('Profil disimpan pada peranti ini.');
+ renderProfile();
+}
+
+function renderProfile(){
+ $('profileName').value=profile.name==='SA'?'':profile.name;
+ $('profileProgress').textContent=completed.length+' ayat ditandakan selesai.';
+ $('profileHafazan').textContent=hafazan.length+' rekod hafazan.';
+}
+
+function init(){
+ $('headerAvatar').textContent=(profile.name||'SA').slice(0,2).toUpperCase();
+ updateProgress();
+ renderHafazan();
+ loadSurahs();
+ loadPage(1);
+}
+
+init();
+</script>
+</body>
+</html>
